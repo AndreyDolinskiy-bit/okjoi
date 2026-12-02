@@ -1,0 +1,365 @@
+:root {
+    --blue: #4664b8;
+    --blue-dark: #354f9c;
+    --text: #222222;
+    --muted: #666666;
+    --border: #dddddd;
+    --background: #f5f5f5;
+    --white: #ffffff;
+    --green: #3b8f65;
+    --red: #c44f5a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background: var(--background);
+}
+
+.app {
+    width: min(960px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 24px 0 40px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #b8c3df;
+    border-radius: 6px;
+    color: var(--blue);
+    background: var(--white);
+    font-size: 18px;
+}
+
+.difficulty {
+    display: flex;
+    gap: 6px;
+}
+
+.difficulty button {
+    min-width: 86px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.difficulty button.active {
+    border-color: var(--blue);
+    color: var(--white);
+    background: var(--blue);
+}
+
+.quiz-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 18px;
+}
+
+.main-card,
+.stats-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+}
+
+.main-card {
+    min-height: 430px;
+    padding: 24px;
+}
+
+.progress-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.progress-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #dddddd;
+}
+
+.progress-bar {
+    width: 10%;
+    height: 100%;
+    background: var(--blue);
+    transition: width 0.2s ease;
+}
+
+.word-card {
+    display: grid;
+    place-items: center;
+    min-height: 180px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fafafa;
+    text-align: center;
+    cursor: pointer;
+}
+
+.word-card.correct {
+    border-color: var(--green);
+    background: #f0f8f4;
+}
+
+.word-card.wrong {
+    border-color: var(--red);
+    background: #fff3f4;
+}
+
+.word-label {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.word {
+    font-size: clamp(36px, 7vw, 56px);
+    font-weight: bold;
+}
+
+.answer-group {
+    display: grid;
+    grid-template-columns: 1fr 130px;
+    gap: 10px;
+}
+
+.answer-input {
+    width: 100%;
+    height: 48px;
+    border: 1px solid #bbbbbb;
+    border-radius: 6px;
+    padding: 0 12px;
+    font-size: 16px;
+}
+
+.answer-input:focus {
+    border-color: var(--blue);
+    outline: 2px solid #dfe5f4;
+}
+
+.answer-input.invalid {
+    border-color: var(--red);
+}
+
+.check-button,
+.restart-button {
+    border: 0;
+    border-radius: 6px;
+    color: var(--white);
+    background: var(--blue);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.check-button:hover,
+.restart-button:hover {
+    background: var(--blue-dark);
+}
+
+.message {
+    min-height: 22px;
+    margin: 10px 2px 0;
+    font-size: 14px;
+}
+
+.message.success {
+    color: var(--green);
+}
+
+.message.error {
+    color: var(--red);
+}
+
+.stats-card {
+    align-self: start;
+    padding: 16px;
+}
+
+.stats-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 10px;
+    border: 1px solid #eeeeee;
+    border-radius: 6px;
+}
+
+.stat-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.modal-backdrop.open {
+    display: grid;
+}
+
+.modal {
+    width: min(400px, 100%);
+    border-radius: 8px;
+    padding: 28px;
+    background: var(--white);
+    text-align: center;
+}
+
+.modal-badge {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    color: var(--white);
+    background: var(--blue);
+    font-size: 28px;
+}
+
+.modal h2 {
+    margin: 0 0 8px;
+}
+
+.modal p {
+    margin: 0 0 20px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.modal-result {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.restart-button {
+    width: 100%;
+    height: 48px;
+}
+
+@media (max-width: 760px) {
+    .quiz-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-card {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        width: 100%;
+    }
+
+    .stats-title {
+        grid-column: 1 / -1;
+        margin-bottom: 4px;
+    }
+
+    .stat {
+        margin: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .app {
+        width: calc(100% - 20px);
+        padding-top: 16px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .difficulty {
+        width: 100%;
+    }
+
+    .difficulty button {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .main-card {
+        min-height: 410px;
+        padding: 16px;
+    }
+
+    .word-card {
+        min-height: 160px;
+    }
+
+    .answer-group {
+        grid-template-columns: 1fr;
+    }
+
+    .check-button {
+        height: 48px;
+    }
+
+    .stats-card {
+        grid-template-columns: 1fr;
+    }
+}

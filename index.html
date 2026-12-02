@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">A</div>
+                <span>Language Learning</span>
+            </div>
+
+            <nav class="difficulty" aria-label="Рівень складності">
+                <button type="button" data-level="easy" class="active">Легкий</button>
+                <button type="button" data-level="medium">Середній</button>
+                <button type="button" data-level="hard">Важкий</button>
+            </nav>
+        </header>
+
+        <section class="quiz-layout">
+            <div class="main-card">
+                <div class="progress-head">
+                    <span id="stepText">Крок 1 з 10</span>
+                    <span id="levelText">Легкий рівень</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="word-card" id="wordCard" role="button" tabindex="0" aria-label="Перевірити переклад">
+                    <div>
+                        <div class="word-label">Англійське слово</div>
+                        <div class="word" id="wordText">sun</div>
+                    </div>
+                </div>
+
+                <form id="answerForm" novalidate>
+                    <div class="answer-group">
+                        <input
+                            class="answer-input"
+                            id="answerInput"
+                            type="text"
+                            autocomplete="off"
+                            placeholder="Введіть переклад українською"
+                            aria-label="Переклад слова"
+                        >
+                        <button class="check-button" type="submit">Перевірити</button>
+                    </div>
+                    <div class="message" id="message" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+
+            <aside class="stats-card" aria-label="Статистика">
+                <h2 class="stats-title">Статистика</h2>
+                <div class="stat correct-stat">
+                    <div class="stat-label">
+                        <span class="stat-icon">✓</span>
+                        Правильно
+                    </div>
+                    <span class="stat-value" id="correctCount">0</span>
+                </div>
+                <div class="stat wrong-stat">
+                    <div class="stat-label">
+                        <span class="stat-icon">✕</span>
+                        Неправильно
+                    </div>
+                    <span class="stat-value" id="wrongCount">0</span>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <div class="modal-badge">★</div>
+            <h2 id="modalTitle">Результат тесту</h2>
+            <p id="modalText"></p>
+            <button class="restart-button" id="restartButton" type="button">Спробувати ще раз</button>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
